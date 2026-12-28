@@ -50,10 +50,10 @@ st.markdown(
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-    /* --- Light Bento Executive Theme (Rose-Crimson + Charcoal) --- */
+    /* --- Dark Bento Executive Theme (Rose-Crimson + Obsidian) --- */
     .stApp {
-        background-color: #f4f5f8;
-        color: #111827;
+        background-color: #0c0a14;
+        color: #f3f4f6;
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
     [data-testid="stHeader"] {
@@ -65,17 +65,32 @@ st.markdown(
         padding-bottom: 2.5rem;
     }
 
+    h1, h2, h3, h4, h5, h6 {
+        color: #f9fafb !important;
+    }
+    p, label, [data-testid="stWidgetLabel"] label, [data-testid="stMarkdownContainer"] {
+        color: #e5e7eb;
+    }
+    [data-testid="stCaptionContainer"] {
+        color: #9ca3af !important;
+    }
+
     /* Sidebar */
     [data-testid="stSidebar"] {
-        background-color: #ffffff;
-        border-right: 1px solid #e5e7eb;
+        background-color: #110e1b;
+        border-right: 1px solid #2a243b;
+    }
+    [data-testid="stSidebar"] h3,
+    [data-testid="stSidebar"] p,
+    [data-testid="stSidebar"] label {
+        color: #e5e7eb !important;
     }
 
     /* Top Editorial Header */
     .bento-header {
-        background: #ffffff;
-        border: 1px solid #e5e7eb;
-        border-left: 6px solid #e11d48;
+        background: linear-gradient(125deg, #161224 0%, #1e1630 60%, #2b1322 100%);
+        border: 1px solid #2e2642;
+        border-left: 6px solid #f43f5e;
         border-radius: 16px;
         padding: 1.5rem 2rem;
         margin-bottom: 1.15rem;
@@ -84,25 +99,25 @@ st.markdown(
         align-items: center;
         flex-wrap: wrap;
         gap: 1rem;
-        box-shadow: 0 4px 18px rgba(17, 24, 39, 0.04);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
     }
     .bento-header h1 {
         margin: 0;
         font-size: 1.95rem;
         font-weight: 800;
         letter-spacing: -0.03em;
-        color: #111827;
+        color: #ffffff !important;
     }
     .bento-header p {
         margin: 0.3rem 0 0 0;
-        color: #6b7280;
+        color: #cbd5e1;
         font-size: 0.94rem;
         font-weight: 500;
     }
     .author-pill {
-        background: #fff1f2;
-        color: #be123c;
-        border: 1px solid #fecdd3;
+        background: rgba(244, 63, 94, 0.14);
+        color: #fda4af;
+        border: 1px solid rgba(244, 63, 94, 0.4);
         border-radius: 999px;
         padding: 0.45rem 1rem;
         font-size: 0.84rem;
@@ -112,60 +127,63 @@ st.markdown(
 
     /* Bento KPI Cards */
     div[data-testid="stMetric"] {
-        background: #ffffff;
-        border: 1px solid #e5e7eb;
-        border-top: 3px solid #e11d48;
+        background: #151221;
+        border: 1px solid #2a243b;
+        border-top: 3px solid #f43f5e;
         border-radius: 14px;
         padding: 0.95rem 1.15rem;
-        box-shadow: 0 2px 10px rgba(17, 24, 39, 0.03);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
     }
     div[data-testid="stMetricLabel"] {
-        color: #6b7280 !important;
+        color: #9ca3af !important;
         font-weight: 600 !important;
         font-size: 0.82rem !important;
     }
     div[data-testid="stMetricValue"] {
-        color: #111827 !important;
+        color: #ffffff !important;
         font-weight: 800 !important;
     }
 
     /* Section cards */
     .surface-card {
-        background: #ffffff;
-        border: 1px solid #e5e7eb;
+        background: #151221;
+        border: 1px solid #2a243b;
         border-radius: 14px;
         padding: 1.25rem 1.4rem;
         margin-bottom: 1rem;
-        box-shadow: 0 2px 10px rgba(17, 24, 39, 0.03);
     }
     .section-title {
         font-size: 1.05rem;
         font-weight: 700;
-        color: #111827;
-        margin: 0 0 0.75rem 0;
+        color: #f9fafb;
+        margin: 0 0 0.85rem 0;
         padding-bottom: 0.5rem;
-        border-bottom: 1px solid #f3f4f6;
+        border-bottom: 1px solid #2a243b;
     }
 
-    /* Tabs: Pill Segment Style */
+    /* Tabs: High-contrast Pill Segment Style */
     [data-baseweb="tab-list"] {
-        background: #ffffff;
-        border: 1px solid #e5e7eb;
+        background: #151221;
+        border: 1px solid #2a243b;
         border-radius: 12px;
         padding: 0.3rem;
-        gap: 0.3rem;
-        margin-bottom: 1.1rem;
-        box-shadow: 0 2px 8px rgba(17, 24, 39, 0.03);
+        gap: 0.35rem;
+        margin-bottom: 1.15rem;
     }
     button[data-baseweb="tab"] {
         border-radius: 9px !important;
         padding: 0.55rem 1.15rem !important;
         font-weight: 700 !important;
-        color: #4b5563 !important;
+        color: #cbd5e1 !important;
+        background: transparent !important;
         border: none !important;
     }
+    button[data-baseweb="tab"]:hover {
+        color: #ffffff !important;
+        background: #221d33 !important;
+    }
     button[data-baseweb="tab"][aria-selected="true"] {
-        background: #e11d48 !important;
+        background: #f43f5e !important;
         color: #ffffff !important;
     }
     [data-baseweb="tab-highlight"],
@@ -188,23 +206,24 @@ st.markdown(
     .stDownloadButton > button {
         border-radius: 10px;
         font-weight: 700;
-        border: 1px solid #e11d48;
-        color: #e11d48;
-        background: #ffffff;
+        border: 1px solid #f43f5e;
+        color: #ffffff;
+        background: #f43f5e;
     }
     div.stButton > button:hover,
     .stDownloadButton > button:hover {
-        background: #e11d48;
+        background: #fb7185;
+        border-color: #fb7185;
         color: #ffffff;
     }
 
     .footer-note {
         text-align: center;
-        color: #6b7280;
+        color: #9ca3af;
         font-size: 0.83rem;
         margin-top: 2rem;
         padding-top: 1rem;
-        border-top: 1px solid #e5e7eb;
+        border-top: 1px solid #2a243b;
     }
     </style>
     """,
@@ -398,24 +417,24 @@ def main():
             pred = "CHURN" if prob >= threshold else "RETAIN"
 
             if prob >= 0.70:
-                badge_bg, badge_border, badge_fg, risk_label = "#fff1f2", "#fda4af", "#9f1239", "HIGH RISK"
+                badge_bg, badge_border, badge_fg, risk_label = "rgba(244, 63, 94, 0.16)", "rgba(244, 63, 94, 0.45)", "#fda4af", "HIGH RISK"
                 action = "Prioritize proactive retention offer (contract upgrade discount + dedicated support)."
-                donut_color = "#e11d48"
+                donut_color = "#f43f5e"
             elif prob >= threshold:
-                badge_bg, badge_border, badge_fg, risk_label = "#fffbeb", "#fcd34d", "#92400e", "MODERATE RISK"
+                badge_bg, badge_border, badge_fg, risk_label = "rgba(245, 158, 11, 0.16)", "rgba(245, 158, 11, 0.45)", "#fcd34d", "MODERATE RISK"
                 action = "Enroll customer in loyalty outreach and recommend bundled add-on services."
-                donut_color = "#d97706"
+                donut_color = "#f59e0b"
             else:
-                badge_bg, badge_border, badge_fg, risk_label = "#ecfdf5", "#6ee7b7", "#065f46", "LOW RISK"
+                badge_bg, badge_border, badge_fg, risk_label = "rgba(16, 185, 129, 0.16)", "rgba(16, 185, 129, 0.45)", "#6ee7b7", "LOW RISK"
                 action = "Account looks healthy. Maintain standard engagement and satisfaction check-ins."
-                donut_color = "#059669"
+                donut_color = "#10b981"
 
             donut = go.Figure(
                 go.Pie(
                     values=[prob * 100, (1 - prob) * 100],
                     labels=["Churn Risk", "Retention"],
                     hole=0.72,
-                    marker=dict(colors=[donut_color, "#e5e7eb"], line=dict(width=0)),
+                    marker=dict(colors=[donut_color, "#2a243b"], line=dict(width=0)),
                     textinfo="none",
                     hovertemplate="%{label}: %{value:.1f}%<extra></extra>",
                     sort=False,
@@ -428,8 +447,8 @@ def main():
                 paper_bgcolor="rgba(0,0,0,0)",
                 annotations=[
                     dict(
-                        text=f"<b>{prob * 100:.1f}%</b><br><span style='font-size:12px;color:#6b7280'>Churn Prob.</span>",
-                        x=0.5, y=0.5, font_size=26, showarrow=False, font_color="#111827",
+                        text=f"<b>{prob * 100:.1f}%</b><br><span style='font-size:12px;color:#9ca3af'>Churn Prob.</span>",
+                        x=0.5, y=0.5, font_size=26, showarrow=False, font_color="#ffffff",
                     )
                 ],
             )
@@ -495,9 +514,9 @@ def main():
             fig_c = px.bar(
                 contract_churn, x="Contract", y="Churn Rate (%)",
                 color="Contract", title="Churn Rate by Contract Type",
-                color_discrete_sequence=["#e11d48", "#fb7185", "#fda4af"],
+                color_discrete_sequence=["#f43f5e", "#fb7185", "#fda4af"],
                 text_auto=".1f",
-                template="plotly_white",
+                template="plotly_dark",
             )
             fig_c.update_layout(showlegend=False, height=360, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
             st.plotly_chart(fig_c, use_container_width=True)
@@ -510,8 +529,8 @@ def main():
                 fig_fi = px.bar(
                     fi, x="Importance", y="Feature", orientation="h",
                     title="Top 10 Random Forest Feature Importances",
-                    color="Importance", color_continuous_scale="Reds",
-                    template="plotly_white",
+                    color="Importance", color_continuous_scale="RdPu",
+                    template="plotly_dark",
                 )
                 fig_fi.update_layout(height=360, coloraxis_showscale=False, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
                 st.plotly_chart(fig_fi, use_container_width=True)

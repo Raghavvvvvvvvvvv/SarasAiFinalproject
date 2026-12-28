@@ -50,25 +50,25 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# --- 2. Custom CSS: Editorial Light Gallery theme ---
+# --- 2. Custom CSS: Warm Espresso Dark Gallery theme ---
 st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
 
-    /* ---------- Editorial Light Gallery palette ----------
-       canvas     #faf7f2   surface  #ffffff   subtle  #f2ece2
-       hairline   #e5dccf   ink      #1c1917   muted   #78716c
-       accent     #c2410c   (burnt terracotta)
-    ------------------------------------------------------ */
+    /* ---------- Warm Espresso Dark Gallery palette ----------
+       canvas     #12100e   surface  #1b1815   subtle  #24201c
+       hairline   #352f29   ink      #f5f0e8   muted   #a8a29e
+       accent     #f97316   (warm terracotta-copper)
+    ---------------------------------------------------------- */
     :root {
-        --canvas: #faf7f2;
-        --surface: #ffffff;
-        --subtle: #f2ece2;
-        --hairline: #e5dccf;
-        --ink: #1c1917;
-        --muted: #78716c;
-        --accent: #c2410c;
-        --accent-soft: #ffedd5;
+        --canvas: #12100e;
+        --surface: #1b1815;
+        --subtle: #24201c;
+        --hairline: #352f29;
+        --ink: #f5f0e8;
+        --muted: #a8a29e;
+        --accent: #f97316;
+        --accent-soft: rgba(249, 115, 22, 0.16);
     }
 
     /* Global */
@@ -87,7 +87,7 @@ st.markdown("""
         color: var(--ink) !important;
     }
     h4, h5, h6 { font-weight: 600 !important; color: var(--ink) !important; }
-    p, label, li, span { color: inherit; }
+    p, label, li, [data-testid="stWidgetLabel"] label { color: var(--ink); }
     [data-testid="stCaptionContainer"] { color: var(--muted) !important; }
 
     hr, [data-testid="stDivider"] hr {
@@ -98,9 +98,9 @@ st.markdown("""
 
     /* Gallery Masthead */
     .gallery-masthead {
-        background: var(--surface);
+        background: linear-gradient(125deg, #1b1815 0%, #241d17 65%, #2d1b12 100%);
         border: 1px solid var(--hairline);
-        border-top: 4px solid var(--accent);
+        border-left: 5px solid var(--accent);
         border-radius: 14px;
         padding: 1.35rem 1.8rem;
         margin-bottom: 1.15rem;
@@ -109,22 +109,22 @@ st.markdown("""
         align-items: center;
         flex-wrap: wrap;
         gap: 1rem;
-        box-shadow: 0 6px 20px rgba(28, 25, 23, 0.05);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
     .gallery-masthead h1 {
         margin: 0 !important;
         font-size: 2rem !important;
-        color: var(--ink) !important;
+        color: #ffffff !important;
     }
     .gallery-masthead p {
         margin: 0.25rem 0 0 0;
-        color: var(--muted);
+        color: #d6cfc7;
         font-size: 0.94rem;
     }
     .gallery-badge {
         background: var(--accent-soft);
-        color: var(--accent);
-        border: 1px solid #fdba74;
+        color: #fdba74;
+        border: 1px solid rgba(249, 115, 22, 0.45);
         border-radius: 999px;
         padding: 0.4rem 0.95rem;
         font-size: 0.82rem;
@@ -141,7 +141,7 @@ st.markdown("""
 
     /* Metric cards */
     .metric-card {
-        background: var(--canvas);
+        background: var(--subtle);
         border: 1px solid var(--hairline);
         border-top: 3px solid var(--accent);
         border-radius: 10px;
@@ -154,7 +154,7 @@ st.markdown("""
         font-size: 1.5rem;
         font-weight: 700;
         line-height: 1.15;
-        color: var(--ink);
+        color: #ffffff;
     }
     .metric-label {
         font-size: 0.76rem;
@@ -177,7 +177,7 @@ st.markdown("""
         margin-bottom: 4px;
         font-weight: 500;
     }
-    .search-tag:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .search-tag:hover { border-color: var(--accent); color: #fdba74; background: var(--accent-soft); }
 
     /* Color swatch */
     .color-swatch {
@@ -186,7 +186,7 @@ st.markdown("""
         height: 18px;
         border-radius: 5px;
         margin-right: 6px;
-        border: 1px solid rgba(28, 25, 23, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.25);
         vertical-align: middle;
     }
 
@@ -201,8 +201,8 @@ st.markdown("""
     .active-badge {
         display: inline-block;
         background: var(--accent-soft);
-        color: var(--accent);
-        border: 1px solid #fdba74;
+        color: #fdba74;
+        border: 1px solid rgba(249, 115, 22, 0.45);
         border-radius: 999px;
         padding: 2px 9px;
         font-size: 0.71rem;
@@ -210,7 +210,7 @@ st.markdown("""
         margin-bottom: 4px;
     }
 
-    /* Tabs: Solid Pill Bar */
+    /* Tabs: High-contrast Pill Bar */
     [data-baseweb="tab-list"] {
         background: var(--surface);
         border: 1px solid var(--hairline);
@@ -221,14 +221,14 @@ st.markdown("""
         overflow-x: auto;
     }
     button[data-baseweb="tab"] {
-        background: transparent;
-        color: var(--muted);
-        font-weight: 600;
-        padding: 9px 15px;
-        border-radius: 8px;
+        background: transparent !important;
+        color: #d6cfc7 !important;
+        font-weight: 600 !important;
+        padding: 9px 15px !important;
+        border-radius: 8px !important;
         height: auto;
     }
-    button[data-baseweb="tab"]:hover { color: var(--ink); background: var(--subtle); }
+    button[data-baseweb="tab"]:hover { color: #ffffff !important; background: var(--subtle) !important; }
     button[data-baseweb="tab"][aria-selected="true"] {
         background: var(--accent) !important;
         color: #ffffff !important;
@@ -243,7 +243,7 @@ st.markdown("""
     [data-testid="stBaseButton-primary"] {
         border-radius: 9px;
         font-weight: 600;
-        background: var(--surface);
+        background: var(--subtle);
         color: var(--ink);
         border: 1px solid var(--hairline);
     }
@@ -251,7 +251,7 @@ st.markdown("""
     .stDownloadButton > button:hover,
     [data-testid="stBaseButton-secondary"]:hover {
         border-color: var(--accent);
-        color: var(--accent);
+        color: #fdba74;
         background: var(--accent-soft);
     }
     div.stButton > button[kind="primary"],
@@ -262,8 +262,8 @@ st.markdown("""
     }
     div.stButton > button[kind="primary"]:hover,
     [data-testid="stBaseButton-primary"]:hover {
-        background: #9a3412;
-        border-color: #9a3412;
+        background: #ea580c;
+        border-color: #ea580c;
         color: #ffffff;
     }
 
@@ -286,16 +286,16 @@ st.markdown("""
     /* File uploader */
     [data-testid="stFileUploaderDropzone"] {
         background: var(--surface);
-        border: 1.5px dashed #d6cbb8;
+        border: 1.5px dashed var(--hairline);
         border-radius: 12px;
     }
     [data-testid="stFileUploaderDropzone"]:hover { border-color: var(--accent); }
 
-    /* Images: gallery print mats */
+    /* Images */
     [data-testid="stImage"] img {
         border-radius: 8px;
         border: 1px solid var(--hairline);
-        box-shadow: 0 4px 14px rgba(28, 25, 23, 0.08);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
 
     /* Expanders, alerts, code */
@@ -307,7 +307,7 @@ st.markdown("""
     [data-testid="stAlert"] { border-radius: 9px; border: 1px solid var(--hairline); }
     code {
         background: var(--subtle) !important;
-        color: var(--accent) !important;
+        color: #fdba74 !important;
         border-radius: 4px;
         padding: 1px 6px !important;
         font-size: 0.85em !important;
@@ -317,8 +317,8 @@ st.markdown("""
     /* Scrollbars */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: var(--canvas); }
-    ::-webkit-scrollbar-thumb { background: #d6cbb8; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #b8aa95; }
+    ::-webkit-scrollbar-thumb { background: #3f3831; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #574d43; }
 
     @media (max-width: 768px) {
         .block-container { padding-top: 1.2rem !important; }
