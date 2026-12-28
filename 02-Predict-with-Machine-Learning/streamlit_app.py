@@ -48,21 +48,63 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    .hero-card {
-        background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0e7490 100%);
-        padding: 1.5rem 2rem;
-        border-radius: 12px;
-        color: #f8fafc;
-        margin-bottom: 1.25rem;
+    .block-container {
+        padding-top: 1.6rem;
+        padding-bottom: 2rem;
     }
-    .hero-card h1 { margin: 0; font-size: 2rem; color: #ffffff; }
-    .hero-card p { margin: 0.35rem 0 0 0; color: #cbd5e1; font-size: 0.98rem; }
+    .hero-card {
+        background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #4338ca 100%);
+        padding: 1.7rem 2.1rem;
+        border-radius: 16px;
+        border: 1px solid rgba(165, 180, 252, 0.25);
+        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+        color: #f8fafc;
+        margin-bottom: 1.4rem;
+    }
+    .hero-kicker {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #c7d2fe;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 0.2rem 0.65rem;
+        border-radius: 999px;
+        margin-bottom: 0.55rem;
+    }
+    .hero-card h1 {
+        margin: 0;
+        font-size: 2.05rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+    }
+    .hero-card p {
+        margin: 0.4rem 0 0 0;
+        color: #e0e7ff;
+        font-size: 0.96rem;
+    }
     .risk-badge {
         display: inline-block;
-        padding: 0.35rem 0.9rem;
+        padding: 0.4rem 1rem;
         border-radius: 999px;
         font-weight: 700;
-        font-size: 0.9rem;
+        font-size: 0.88rem;
+        letter-spacing: 0.02em;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+        margin-bottom: 0.5rem;
+    }
+    div[data-testid="stMetric"] {
+        background: rgba(99, 102, 241, 0.06);
+        border: 1px solid rgba(99, 102, 241, 0.18);
+        border-radius: 10px;
+        padding: 0.65rem 0.9rem;
+    }
+    button[data-baseweb="tab"] {
+        font-weight: 600;
+        padding-top: 0.55rem;
+        padding-bottom: 0.55rem;
     }
     </style>
     """,
@@ -174,6 +216,7 @@ def main():
     st.markdown(
         """
         <div class="hero-card">
+            <span class="hero-kicker">Machine Learning • Churn Analytics</span>
             <h1>🛡️ Telecom Churn Shield — ML Predictor</h1>
             <p>End-to-end Random Forest churn risk scoring • Built by <b>Pranay Oberoi</b> (Roll No: 2410998563 | Sec 5B | CSE–AIFT)</p>
         </div>
@@ -252,9 +295,9 @@ def main():
                     title={"text": "Churn Probability"},
                     gauge={
                         "axis": {"range": [0, 100]},
-                        "bar": {"color": "#0e7490"},
+                        "bar": {"color": "#4338ca"},
                         "steps": [
-                            {"range": [0, threshold * 100], "color": "#d1fae5"},
+                            {"range": [0, threshold * 100], "color": "#dcfce7"},
                             {"range": [threshold * 100, 70], "color": "#fef3c7"},
                             {"range": [70, 100], "color": "#fee2e2"},
                         ],
@@ -266,7 +309,7 @@ def main():
                     },
                 )
             )
-            gauge.update_layout(height=270, margin=dict(l=20, r=20, t=40, b=10))
+            gauge.update_layout(height=280, margin=dict(l=20, r=20, t=42, b=10))
             st.plotly_chart(gauge, use_container_width=True)
 
             st.markdown(
@@ -336,9 +379,10 @@ def main():
             fig_c = px.bar(
                 contract_churn, x="Contract", y="Churn Rate (%)",
                 color="Contract", title="Churn Rate by Contract Type",
+                color_discrete_sequence=["#4338ca", "#6366f1", "#a5b4fc"],
                 text_auto=".1f",
             )
-            fig_c.update_layout(showlegend=False, height=340)
+            fig_c.update_layout(showlegend=False, height=350, plot_bgcolor="rgba(0,0,0,0)")
             st.plotly_chart(fig_c, use_container_width=True)
 
         with i2:
@@ -349,9 +393,9 @@ def main():
                 fig_fi = px.bar(
                     fi, x="Importance", y="Feature", orientation="h",
                     title="Top 10 Random Forest Feature Importances",
-                    color="Importance", color_continuous_scale="Teal",
+                    color="Importance", color_continuous_scale="Purp",
                 )
-                fig_fi.update_layout(height=340, coloraxis_showscale=False)
+                fig_fi.update_layout(height=350, coloraxis_showscale=False, plot_bgcolor="rgba(0,0,0,0)")
                 st.plotly_chart(fig_fi, use_container_width=True)
 
 

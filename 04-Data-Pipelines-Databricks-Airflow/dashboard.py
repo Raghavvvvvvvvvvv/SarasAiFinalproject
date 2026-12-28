@@ -36,15 +36,54 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    .geo-hero {
-        background: linear-gradient(135deg, #0b1220 0%, #1e293b 55%, #b45309 100%);
-        padding: 1.4rem 1.8rem;
-        border-radius: 12px;
-        color: #f8fafc;
-        margin-bottom: 1.15rem;
+    .block-container {
+        padding-top: 1.5rem;
+        padding-bottom: 2rem;
     }
-    .geo-hero h1 { margin: 0; font-size: 1.95rem; color: #ffffff; }
-    .geo-hero p { margin: 0.35rem 0 0 0; color: #e2e8f0; font-size: 0.95rem; }
+    .geo-hero {
+        background: linear-gradient(135deg, #062c2b 0%, #0f4c5c 52%, #0d9488 100%);
+        padding: 1.65rem 2.05rem;
+        border-radius: 16px;
+        border: 1px solid rgba(94, 234, 212, 0.25);
+        box-shadow: 0 10px 28px rgba(6, 44, 43, 0.22);
+        color: #f8fafc;
+        margin-bottom: 1.35rem;
+    }
+    .geo-kicker {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #99f6e4;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 0.2rem 0.65rem;
+        border-radius: 999px;
+        margin-bottom: 0.55rem;
+    }
+    .geo-hero h1 {
+        margin: 0;
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+    }
+    .geo-hero p {
+        margin: 0.4rem 0 0 0;
+        color: #ccfbf1;
+        font-size: 0.95rem;
+    }
+    div[data-testid="stMetric"] {
+        background: rgba(13, 148, 136, 0.06);
+        border: 1px solid rgba(13, 148, 136, 0.2);
+        border-radius: 10px;
+        padding: 0.65rem 0.9rem;
+    }
+    button[data-baseweb="tab"] {
+        font-weight: 600;
+        padding-top: 0.55rem;
+        padding-bottom: 0.55rem;
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -118,6 +157,7 @@ def main():
     st.markdown(
         """
         <div class="geo-hero">
+            <span class="geo-kicker">Data Engineering • Star Schema Analytics</span>
             <h1>🌍 GeoPulse Quake–Weather Analytics</h1>
             <p>End-to-end USGS Earthquake &amp; Open-Meteo Weather Star Schema Dashboard • Built by <b>Pranay Oberoi</b> (Roll No: 2410998563 | Sec 5B | CSE–AIFT)</p>
         </div>
@@ -174,7 +214,7 @@ def main():
                 color="magnitude_class",
                 title="Magnitude Distribution",
             )
-            fig_mag.update_layout(height=360)
+            fig_mag.update_layout(height=360, plot_bgcolor="rgba(0,0,0,0)")
             st.plotly_chart(fig_mag, use_container_width=True)
         with c2:
             top_reg = (
@@ -187,17 +227,18 @@ def main():
             fig_reg = px.bar(
                 top_reg, x="events", y="region_name", orientation="h",
                 title="Top 10 Active Regions", color="events",
-                color_continuous_scale="Oranges",
+                color_continuous_scale="Tealgrn",
             )
-            fig_reg.update_layout(height=360, coloraxis_showscale=False)
+            fig_reg.update_layout(height=360, coloraxis_showscale=False, plot_bgcolor="rgba(0,0,0,0)")
             st.plotly_chart(fig_reg, use_container_width=True)
 
         fig_day = px.bar(
             filtered.groupby("day_part").size().reset_index(name="events"),
             x="day_part", y="events", color="day_part",
+            color_discrete_sequence=["#0f766e", "#14b8a6", "#2dd4bf", "#0f4c5c"],
             title="Seismic Activity by Time of Day (UTC)",
         )
-        fig_day.update_layout(showlegend=False, height=300)
+        fig_day.update_layout(showlegend=False, height=300, plot_bgcolor="rgba(0,0,0,0)")
         st.plotly_chart(fig_day, use_container_width=True)
 
     with tab_weather:

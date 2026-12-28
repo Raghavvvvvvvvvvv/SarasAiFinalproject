@@ -49,25 +49,25 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# --- 2. Custom CSS: Darkroom theme (UI only) ---
+# --- 2. Custom CSS: Midnight Studio theme (UI only) ---
 st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap');
 
-    /* ---------- Darkroom palette ----------
-       graphite  #16181c   panel  #1e2126   raised #262a30
-       hairline  #31353c   text   #ebe8e1   muted  #9b9da3
-       safelight #e8a33d   (single accent, used for focus, active, primary)
+    /* ---------- Midnight Studio palette ----------
+       graphite  #0f141b   panel  #161c26   raised #1e2733
+       hairline  #2d394a   text   #edf2f7   muted  #94a3b8
+       safelight #22d3ee   (single accent, used for focus, active, primary)
     ------------------------------------------ */
     :root {
-        --graphite: #16181c;
-        --panel: #1e2126;
-        --raised: #262a30;
-        --hairline: #31353c;
-        --text: #ebe8e1;
-        --muted: #9b9da3;
-        --safelight: #e8a33d;
-        --safelight-dim: rgba(232, 163, 61, 0.14);
+        --graphite: #0f141b;
+        --panel: #161c26;
+        --raised: #1e2733;
+        --hairline: #2d394a;
+        --text: #edf2f7;
+        --muted: #94a3b8;
+        --safelight: #22d3ee;
+        --safelight-dim: rgba(34, 211, 238, 0.14);
     }
 
     /* Global */
@@ -77,7 +77,7 @@ st.markdown("""
         font-family: 'Figtree', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     [data-testid="stHeader"] { background: transparent; }
-    .block-container { padding-top: 2.4rem !important; max-width: 1360px; }
+    .block-container { padding-top: 2.2rem !important; max-width: 1380px; }
 
     h1, h2, h3 {
         font-family: 'Bricolage Grotesque', 'Figtree', sans-serif !important;
@@ -100,17 +100,18 @@ st.markdown("""
         background: var(--panel);
         border-right: 1px solid var(--hairline);
     }
-    [data-testid="stSidebar"] h2 { font-size: 1.5rem; }
+    [data-testid="stSidebar"] h2 { font-size: 1.48rem; }
 
-    /* Metric cards: flat plates with a safelight edge */
+    /* Metric cards: elevated plates with cyan edge */
     .metric-card {
-        background: var(--raised);
+        background: linear-gradient(145deg, var(--raised) 0%, #19222e 100%);
         border: 1px solid var(--hairline);
         border-left: 3px solid var(--safelight);
-        border-radius: 6px;
-        padding: 12px 14px;
+        border-radius: 10px;
+        padding: 13px 15px;
         text-align: left;
         margin-bottom: 8px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
     }
     .metric-value {
         font-family: 'Bricolage Grotesque', sans-serif;
@@ -120,33 +121,34 @@ st.markdown("""
         color: var(--text);
     }
     .metric-label {
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         color: var(--muted);
-        margin-top: 2px;
+        margin-top: 3px;
+        letter-spacing: 0.02em;
     }
 
     /* Tag chips */
     .search-tag {
         display: inline-block;
-        background: transparent;
+        background: rgba(34, 211, 238, 0.06);
         color: var(--text);
         border: 1px solid var(--hairline);
-        border-radius: 4px;
-        padding: 2px 8px;
+        border-radius: 999px;
+        padding: 2px 10px;
         font-size: 0.74rem;
         margin-right: 4px;
         margin-bottom: 4px;
         font-weight: 500;
-        transition: border-color 0.15s ease, color 0.15s ease;
+        transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
     }
-    .search-tag:hover { border-color: var(--safelight); color: var(--safelight); }
+    .search-tag:hover { border-color: var(--safelight); color: var(--safelight); background: var(--safelight-dim); }
 
     /* Color swatch */
     .color-swatch {
         display: inline-block;
         width: 18px;
         height: 18px;
-        border-radius: 4px;
+        border-radius: 5px;
         margin-right: 6px;
         border: 1px solid rgba(255, 255, 255, 0.25);
         vertical-align: middle;
@@ -156,29 +158,29 @@ st.markdown("""
     .version-item {
         background: var(--panel);
         border: 1px solid var(--hairline);
-        border-radius: 6px;
+        border-radius: 8px;
         padding: 12px;
         margin-bottom: 10px;
         transition: border-color 0.2s ease;
     }
-    .version-item:hover { border-color: #4a4f58; }
+    .version-item:hover { border-color: #415168; }
     .active-badge {
         display: inline-block;
         background: var(--safelight-dim);
         color: var(--safelight);
-        border: 1px solid rgba(232, 163, 61, 0.45);
-        border-radius: 4px;
-        padding: 2px 8px;
+        border: 1px solid rgba(34, 211, 238, 0.45);
+        border-radius: 999px;
+        padding: 2px 9px;
         font-size: 0.72rem;
         font-weight: 600;
         margin-bottom: 4px;
     }
 
-    /* Tabs: underline style, active tab marked by safelight */
+    /* Tabs: underline style, active tab marked by cyan accent */
     [data-baseweb="tab-list"] {
-        gap: 4px;
+        gap: 6px;
         border-bottom: 1px solid var(--hairline);
-        margin-bottom: 1.2rem;
+        margin-bottom: 1.25rem;
         overflow-x: auto;
     }
     button[data-baseweb="tab"] {
@@ -199,7 +201,7 @@ st.markdown("""
     .stDownloadButton > button,
     [data-testid="stBaseButton-secondary"],
     [data-testid="stBaseButton-primary"] {
-        border-radius: 6px;
+        border-radius: 8px;
         font-weight: 600;
         background: var(--raised);
         color: var(--text);
@@ -217,13 +219,13 @@ st.markdown("""
     [data-testid="stBaseButton-primary"] {
         background: var(--safelight);
         border-color: var(--safelight);
-        color: #1a1305;
+        color: #082f49;
     }
     div.stButton > button[kind="primary"]:hover,
     [data-testid="stBaseButton-primary"]:hover {
-        background: #f1b255;
-        border-color: #f1b255;
-        color: #1a1305;
+        background: #67e8f9;
+        border-color: #67e8f9;
+        color: #082f49;
     }
 
     /* Inputs */
@@ -232,7 +234,7 @@ st.markdown("""
     [data-baseweb="select"] > div {
         background: var(--panel) !important;
         border: 1px solid var(--hairline) !important;
-        border-radius: 6px !important;
+        border-radius: 8px !important;
     }
     [data-baseweb="input"]:focus-within,
     [data-baseweb="textarea"]:focus-within,
@@ -245,14 +247,14 @@ st.markdown("""
     [data-testid="stFileUploaderDropzone"] {
         background: var(--panel);
         border: 1.5px dashed var(--hairline);
-        border-radius: 8px;
+        border-radius: 10px;
         transition: border-color 0.15s ease;
     }
     [data-testid="stFileUploaderDropzone"]:hover { border-color: var(--safelight); }
 
     /* Images: prints with a thin keyline */
     [data-testid="stImage"] img {
-        border-radius: 4px;
+        border-radius: 8px;
         border: 1px solid var(--hairline);
     }
 
@@ -260,9 +262,9 @@ st.markdown("""
     [data-testid="stExpander"] {
         background: var(--panel);
         border: 1px solid var(--hairline);
-        border-radius: 8px;
+        border-radius: 10px;
     }
-    [data-testid="stAlert"] { border-radius: 6px; border: 1px solid var(--hairline); }
+    [data-testid="stAlert"] { border-radius: 8px; border: 1px solid var(--hairline); }
     code {
         background: var(--raised) !important;
         color: var(--safelight) !important;
@@ -274,7 +276,7 @@ st.markdown("""
 
     /* Focus + selection */
     :focus-visible { outline: 2px solid var(--safelight); outline-offset: 2px; }
-    ::selection { background: rgba(232, 163, 61, 0.35); color: #fff; }
+    ::selection { background: rgba(34, 211, 238, 0.3); color: #fff; }
 
     /* Scrollbars */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
