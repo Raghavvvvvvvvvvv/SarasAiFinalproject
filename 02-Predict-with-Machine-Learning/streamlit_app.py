@@ -4,7 +4,7 @@ Standalone Streamlit Community Cloud application for real-time and batch
 telecom customer churn prediction. Loads model/churn_model.pkl and
 model/feature_columns.json directly via relative paths (no FastAPI server needed).
 
-Author: Pranay Oberoi (Roll No: 2410998563 | Section: 5B | CSE - AIFT)
+Author: Raghav Sharma (Roll No: 2410998569 | Section: 5B | CSE - AIFT)
 """
 
 from __future__ import annotations
@@ -39,72 +39,172 @@ FEATURES_PATH = ROOT / "model" / "feature_columns.json"
 DATA_PATH = ROOT / "data" / "customer_churn_gold.csv"
 
 st.set_page_config(
-    page_title="Telecom Churn Shield — ML Predictor",
-    page_icon="🛡️",
+    page_title="Telecom Churn Shield | Raghav Sharma",
+    page_icon="📡",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 st.markdown(
     """
     <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    /* --- Light Bento Executive Theme (Rose-Crimson + Charcoal) --- */
+    .stApp {
+        background-color: #f4f5f8;
+        color: #111827;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    [data-testid="stHeader"] {
+        background: transparent;
+    }
     .block-container {
-        padding-top: 1.6rem;
-        padding-bottom: 2rem;
+        max-width: 1280px;
+        padding-top: 1.4rem;
+        padding-bottom: 2.5rem;
     }
-    .hero-card {
-        background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #4338ca 100%);
-        padding: 1.7rem 2.1rem;
+
+    /* Sidebar */
+    [data-testid="stSidebar"] {
+        background-color: #ffffff;
+        border-right: 1px solid #e5e7eb;
+    }
+
+    /* Top Editorial Header */
+    .bento-header {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-left: 6px solid #e11d48;
         border-radius: 16px;
-        border: 1px solid rgba(165, 180, 252, 0.25);
-        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
-        color: #f8fafc;
-        margin-bottom: 1.4rem;
+        padding: 1.5rem 2rem;
+        margin-bottom: 1.15rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        box-shadow: 0 4px 18px rgba(17, 24, 39, 0.04);
     }
-    .hero-kicker {
-        display: inline-block;
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: #c7d2fe;
-        background: rgba(255, 255, 255, 0.1);
-        padding: 0.2rem 0.65rem;
-        border-radius: 999px;
-        margin-bottom: 0.55rem;
-    }
-    .hero-card h1 {
+    .bento-header h1 {
         margin: 0;
-        font-size: 2.05rem;
+        font-size: 1.95rem;
         font-weight: 800;
-        letter-spacing: -0.02em;
-        color: #ffffff;
+        letter-spacing: -0.03em;
+        color: #111827;
     }
-    .hero-card p {
-        margin: 0.4rem 0 0 0;
-        color: #e0e7ff;
-        font-size: 0.96rem;
+    .bento-header p {
+        margin: 0.3rem 0 0 0;
+        color: #6b7280;
+        font-size: 0.94rem;
+        font-weight: 500;
     }
-    .risk-badge {
-        display: inline-block;
-        padding: 0.4rem 1rem;
+    .author-pill {
+        background: #fff1f2;
+        color: #be123c;
+        border: 1px solid #fecdd3;
         border-radius: 999px;
+        padding: 0.45rem 1rem;
+        font-size: 0.84rem;
         font-weight: 700;
-        font-size: 0.88rem;
-        letter-spacing: 0.02em;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-        margin-bottom: 0.5rem;
+        white-space: nowrap;
     }
+
+    /* Bento KPI Cards */
     div[data-testid="stMetric"] {
-        background: rgba(99, 102, 241, 0.06);
-        border: 1px solid rgba(99, 102, 241, 0.18);
-        border-radius: 10px;
-        padding: 0.65rem 0.9rem;
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-top: 3px solid #e11d48;
+        border-radius: 14px;
+        padding: 0.95rem 1.15rem;
+        box-shadow: 0 2px 10px rgba(17, 24, 39, 0.03);
+    }
+    div[data-testid="stMetricLabel"] {
+        color: #6b7280 !important;
+        font-weight: 600 !important;
+        font-size: 0.82rem !important;
+    }
+    div[data-testid="stMetricValue"] {
+        color: #111827 !important;
+        font-weight: 800 !important;
+    }
+
+    /* Section cards */
+    .surface-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 1.25rem 1.4rem;
+        margin-bottom: 1rem;
+        box-shadow: 0 2px 10px rgba(17, 24, 39, 0.03);
+    }
+    .section-title {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #111827;
+        margin: 0 0 0.75rem 0;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+    /* Tabs: Pill Segment Style */
+    [data-baseweb="tab-list"] {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 0.3rem;
+        gap: 0.3rem;
+        margin-bottom: 1.1rem;
+        box-shadow: 0 2px 8px rgba(17, 24, 39, 0.03);
     }
     button[data-baseweb="tab"] {
-        font-weight: 600;
-        padding-top: 0.55rem;
-        padding-bottom: 0.55rem;
+        border-radius: 9px !important;
+        padding: 0.55rem 1.15rem !important;
+        font-weight: 700 !important;
+        color: #4b5563 !important;
+        border: none !important;
+    }
+    button[data-baseweb="tab"][aria-selected="true"] {
+        background: #e11d48 !important;
+        color: #ffffff !important;
+    }
+    [data-baseweb="tab-highlight"],
+    [data-baseweb="tab-border"] {
+        display: none !important;
+    }
+
+    /* Risk Badge */
+    .risk-banner {
+        border-radius: 12px;
+        padding: 0.9rem 1.15rem;
+        margin-top: 0.4rem;
+        margin-bottom: 0.75rem;
+        font-weight: 700;
+        font-size: 0.94rem;
+    }
+
+    /* Buttons */
+    div.stButton > button,
+    .stDownloadButton > button {
+        border-radius: 10px;
+        font-weight: 700;
+        border: 1px solid #e11d48;
+        color: #e11d48;
+        background: #ffffff;
+    }
+    div.stButton > button:hover,
+    .stDownloadButton > button:hover {
+        background: #e11d48;
+        color: #ffffff;
+    }
+
+    .footer-note {
+        text-align: center;
+        color: #6b7280;
+        font-size: 0.83rem;
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: 1px solid #e5e7eb;
     }
     </style>
     """,
@@ -131,7 +231,6 @@ def _train_fresh_model():
         joblib.dump(model, MODEL_PATH)
         FEATURES_PATH.write_text(json.dumps(feature_columns, indent=2), encoding="utf-8")
     except OSError:
-        # Read-only cloud filesystems still return the freshly trained in-memory model.
         pass
 
     return model, feature_columns
@@ -143,7 +242,6 @@ def load_artifacts():
         if MODEL_PATH.exists() and FEATURES_PATH.exists():
             model = joblib.load(MODEL_PATH)
             feature_columns = json.loads(FEATURES_PATH.read_text(encoding="utf-8"))
-            # Verify loaded estimator can execute safely on the current sklearn runtime
             _probe = pd.DataFrame([{c: 0.0 for c in feature_columns}], columns=feature_columns)
             model.predict_proba(_probe)
             return model, feature_columns
@@ -212,40 +310,58 @@ def main():
     model, feature_columns = load_artifacts()
     df_ref = load_reference_data()
     scalers = compute_robust_scalers(df_ref)
+    churn_rate = (df_ref["Churn"] == "Yes").mean() * 100
 
+    # --- Editorial Light Header ---
     st.markdown(
         """
-        <div class="hero-card">
-            <span class="hero-kicker">Machine Learning • Churn Analytics</span>
-            <h1>🛡️ Telecom Churn Shield — ML Predictor</h1>
-            <p>End-to-end Random Forest churn risk scoring • Built by <b>Pranay Oberoi</b> (Roll No: 2410998563 | Sec 5B | CSE–AIFT)</p>
+        <div class="bento-header">
+            <div>
+                <h1>📡 Telecom Churn Shield</h1>
+                <p>Interactive Random Forest Customer Retention &amp; Risk Intelligence Platform</p>
+            </div>
+            <div class="author-pill">Raghav Sharma • Roll No: 2410998569 • Sec 5B</div>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
     with st.sidebar:
-        st.header("About This App")
+        st.markdown("### ⚙️ Model Settings")
         st.write(
-            "Loads `model/churn_model.pkl` and `model/feature_columns.json` directly "
-            "using relative paths for seamless Streamlit Community Cloud deployment."
+            "Adjust the decision threshold used to classify customers as **CHURN** vs **RETAIN**."
         )
-        st.divider()
-        st.metric("Reference Dataset", f"{len(df_ref):,} customers")
-        churn_rate = (df_ref["Churn"] == "Yes").mean() * 100
-        st.metric("Baseline Churn Rate", f"{churn_rate:.1f}%")
-        st.metric("Model Features", f"{len(feature_columns)}")
-        st.divider()
         threshold = st.slider("Classification Threshold", 0.10, 0.90, 0.50, 0.05)
+        st.divider()
+        st.markdown("### 👤 Project Info")
+        st.caption("**Author:** Raghav Sharma")
+        st.caption("**Roll No:** 2410998569")
+        st.caption("**Section:** 5B (CSE–AIFT)")
+        st.caption("**Email:** raghav.sharma01@sarasai.org")
+        st.divider()
+        st.caption(
+            "Loads `model/churn_model.pkl` and `model/feature_columns.json` directly via relative paths."
+        )
 
+    # --- Top Bento KPI Strip ---
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric("Customers in Dataset", f"{len(df_ref):,}")
+    k2.metric("Baseline Churn Rate", f"{churn_rate:.1f}%")
+    k3.metric("Model Features", f"{len(feature_columns)}")
+    k4.metric("Active Threshold", f"{int(threshold * 100)}%")
+
+    st.write("")
+
+    # --- Pill Navigation Tabs ---
     tab_single, tab_batch, tab_insights = st.tabs(
-        ["🎯 Single Customer Predictor", "📂 Batch CSV Scoring", "📊 Dataset & Model Insights"]
+        ["🎯 Single Predictor", "📦 Batch CSV Scoring", "📈 Model & Churn Insights"]
     )
 
     with tab_single:
-        col1, col2 = st.columns([1.05, 1.0])
-        with col1:
-            st.subheader("Customer Profile")
+        col_score, col_form = st.columns([0.95, 1.15], gap="large")
+
+        with col_form:
+            st.markdown('<div class="section-title">Customer Profile Inputs</div>', unsafe_allow_html=True)
             c1, c2 = st.columns(2)
             with c1:
                 senior = st.selectbox("Senior Citizen", [0, 1], format_func=lambda x: "Yes" if x == 1 else "No")
@@ -265,10 +381,14 @@ def main():
                         "Credit card (automatic)",
                     ],
                 )
-                num_addons = st.slider("Add-on Services (Security, Backup, Tech Support, etc.)", 0, 6, 1)
+                num_addons = st.slider("Add-on Services", 0, 6, 1)
 
-        with col2:
-            st.subheader("Prediction Result")
+            st.caption(
+                f"Active classification threshold: **{threshold:.2f}** (adjustable from the sidebar)."
+            )
+
+        with col_score:
+            st.markdown('<div class="section-title">Live Churn Risk Score</div>', unsafe_allow_html=True)
             X_row = encode_customer_row(
                 senior, tenure, monthly_charges, total_charges,
                 internet_service, num_addons, contract, payment_method,
@@ -278,54 +398,56 @@ def main():
             pred = "CHURN" if prob >= threshold else "RETAIN"
 
             if prob >= 0.70:
-                badge_bg, badge_fg, risk_label = "#fee2e2", "#991b1b", "HIGH CHURN RISK"
+                badge_bg, badge_border, badge_fg, risk_label = "#fff1f2", "#fda4af", "#9f1239", "HIGH RISK"
                 action = "Prioritize proactive retention offer (contract upgrade discount + dedicated support)."
+                donut_color = "#e11d48"
             elif prob >= threshold:
-                badge_bg, badge_fg, risk_label = "#fef3c7", "#92400e", "MODERATE CHURN RISK"
+                badge_bg, badge_border, badge_fg, risk_label = "#fffbeb", "#fcd34d", "#92400e", "MODERATE RISK"
                 action = "Enroll customer in loyalty outreach and recommend bundled add-on services."
+                donut_color = "#d97706"
             else:
-                badge_bg, badge_fg, risk_label = "#d1fae5", "#065f46", "LOW CHURN RISK"
+                badge_bg, badge_border, badge_fg, risk_label = "#ecfdf5", "#6ee7b7", "#065f46", "LOW RISK"
                 action = "Account looks healthy. Maintain standard engagement and satisfaction check-ins."
+                donut_color = "#059669"
 
-            gauge = go.Figure(
-                go.Indicator(
-                    mode="gauge+number",
-                    value=prob * 100,
-                    number={"suffix": "%", "font": {"size": 36}},
-                    title={"text": "Churn Probability"},
-                    gauge={
-                        "axis": {"range": [0, 100]},
-                        "bar": {"color": "#4338ca"},
-                        "steps": [
-                            {"range": [0, threshold * 100], "color": "#dcfce7"},
-                            {"range": [threshold * 100, 70], "color": "#fef3c7"},
-                            {"range": [70, 100], "color": "#fee2e2"},
-                        ],
-                        "threshold": {
-                            "line": {"color": "#0f172a", "width": 3},
-                            "thickness": 0.75,
-                            "value": threshold * 100,
-                        },
-                    },
+            donut = go.Figure(
+                go.Pie(
+                    values=[prob * 100, (1 - prob) * 100],
+                    labels=["Churn Risk", "Retention"],
+                    hole=0.72,
+                    marker=dict(colors=[donut_color, "#e5e7eb"], line=dict(width=0)),
+                    textinfo="none",
+                    hovertemplate="%{label}: %{value:.1f}%<extra></extra>",
+                    sort=False,
                 )
             )
-            gauge.update_layout(height=280, margin=dict(l=20, r=20, t=42, b=10))
-            st.plotly_chart(gauge, use_container_width=True)
+            donut.update_layout(
+                height=260,
+                margin=dict(l=10, r=10, t=10, b=10),
+                showlegend=False,
+                paper_bgcolor="rgba(0,0,0,0)",
+                annotations=[
+                    dict(
+                        text=f"<b>{prob * 100:.1f}%</b><br><span style='font-size:12px;color:#6b7280'>Churn Prob.</span>",
+                        x=0.5, y=0.5, font_size=26, showarrow=False, font_color="#111827",
+                    )
+                ],
+            )
+            st.plotly_chart(donut, use_container_width=True)
 
             st.markdown(
-                f"<span class='risk-badge' style='background:{badge_bg}; color:{badge_fg};'>"
-                f"{pred} • {risk_label}</span>",
+                f"<div class='risk-banner' style='background:{badge_bg}; border:1px solid {badge_border}; color:{badge_fg};'>"
+                f"{pred} &nbsp;•&nbsp; {risk_label} &nbsp;|&nbsp; Threshold: {threshold * 100:.0f}%</div>",
                 unsafe_allow_html=True,
             )
             st.info(f"**Recommended Action:** {action}")
 
     with tab_batch:
-        st.subheader("Batch Customer Scoring")
+        st.markdown('<div class="section-title">Batch Customer CSV Scoring</div>', unsafe_allow_html=True)
         st.write(
-            "Upload a CSV containing the gold-layer feature columns (or click **Score Sample 100 Customers** "
-            "using the built-in dataset)."
+            "Upload a CSV containing the gold-layer feature columns or test immediately with **Score Sample 100 Customers**."
         )
-        uploaded = st.file_uploader("Upload CSV", type=["csv"])
+        uploaded = st.file_uploader("Upload CSV File", type=["csv"])
         if uploaded is not None:
             batch_df = pd.read_csv(uploaded)
         elif st.button("Score Sample 100 Customers"):
@@ -334,18 +456,12 @@ def main():
             batch_df = None
 
         if batch_df is not None:
-            missing_raw = [c for c in ["SeniorCitizen", "tenure_robust", "MonthlyCharges_robust", "TotalCharges_robust", "InternetService_ordinal", "avg_monthly_spend", "contract_length_months", "num_addon_services", "Contract", "PaymentMethod"] if c not in batch_df.columns]
+            missing_raw = [c for c in RAW_FEATURES if c not in batch_df.columns]
             if missing_raw:
                 st.error(f"Uploaded CSV is missing required columns: {missing_raw}")
             else:
                 X_b = pd.get_dummies(
-                    batch_df[
-                        [
-                            "SeniorCitizen", "tenure_robust", "MonthlyCharges_robust", "TotalCharges_robust",
-                            "InternetService_ordinal", "avg_monthly_spend", "contract_length_months",
-                            "num_addon_services", "Contract", "PaymentMethod",
-                        ]
-                    ],
+                    batch_df[RAW_FEATURES],
                     columns=["Contract", "PaymentMethod"],
                     drop_first=True,
                 ).reindex(columns=feature_columns, fill_value=0)
@@ -357,7 +473,7 @@ def main():
                 m1, m2, m3 = st.columns(3)
                 m1.metric("Customers Scored", len(out))
                 m2.metric("Predicted Churners", int((out["churn_prediction"] == "Yes").sum()))
-                m3.metric("Avg Churn Probability", f"{probs.mean()*100:.1f}%")
+                m3.metric("Avg Churn Probability", f"{probs.mean() * 100:.1f}%")
 
                 st.dataframe(out.head(25), use_container_width=True)
                 st.download_button(
@@ -368,8 +484,8 @@ def main():
                 )
 
     with tab_insights:
-        st.subheader("Churn Drivers & Feature Importance")
-        i1, i2 = st.columns(2)
+        st.markdown('<div class="section-title">Churn Drivers &amp; Random Forest Feature Importance</div>', unsafe_allow_html=True)
+        i1, i2 = st.columns(2, gap="large")
         with i1:
             contract_churn = (
                 df_ref.groupby("Contract")["Churn"]
@@ -379,10 +495,11 @@ def main():
             fig_c = px.bar(
                 contract_churn, x="Contract", y="Churn Rate (%)",
                 color="Contract", title="Churn Rate by Contract Type",
-                color_discrete_sequence=["#4338ca", "#6366f1", "#a5b4fc"],
+                color_discrete_sequence=["#e11d48", "#fb7185", "#fda4af"],
                 text_auto=".1f",
+                template="plotly_white",
             )
-            fig_c.update_layout(showlegend=False, height=350, plot_bgcolor="rgba(0,0,0,0)")
+            fig_c.update_layout(showlegend=False, height=360, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
             st.plotly_chart(fig_c, use_container_width=True)
 
         with i2:
@@ -393,10 +510,16 @@ def main():
                 fig_fi = px.bar(
                     fi, x="Importance", y="Feature", orientation="h",
                     title="Top 10 Random Forest Feature Importances",
-                    color="Importance", color_continuous_scale="Purp",
+                    color="Importance", color_continuous_scale="Reds",
+                    template="plotly_white",
                 )
-                fig_fi.update_layout(height=350, coloraxis_showscale=False, plot_bgcolor="rgba(0,0,0,0)")
+                fig_fi.update_layout(height=360, coloraxis_showscale=False, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
                 st.plotly_chart(fig_fi, use_container_width=True)
+
+    st.markdown(
+        '<div class="footer-note">Telecom Churn Shield • Built by <b>Raghav Sharma</b> (Roll No: 2410998569 | Sec 5B | CSE–AIFT)</div>',
+        unsafe_allow_html=True,
+    )
 
 
 if __name__ == "__main__":

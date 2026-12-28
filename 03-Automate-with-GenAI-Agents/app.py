@@ -1,7 +1,8 @@
 """
 AetherLens AI Studio & Natural Language Search Engine.
-Production-ready Streamlit Application with Dark Studio Aesthetic,
+Production-ready Streamlit Application with Editorial Light Gallery Aesthetic,
 Multimodal Ingestion, Vector Search (Chroma/FAISS/JSON), and Non-Destructive Versioning.
+Author: Raghav Sharma (Roll No: 2410998569 | Section: 5B | CSE - AIFT)
 """
 import io
 import os
@@ -49,45 +50,45 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# --- 2. Custom CSS: Midnight Studio theme (UI only) ---
+# --- 2. Custom CSS: Editorial Light Gallery theme ---
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
 
-    /* ---------- Midnight Studio palette ----------
-       graphite  #0f141b   panel  #161c26   raised #1e2733
-       hairline  #2d394a   text   #edf2f7   muted  #94a3b8
-       safelight #22d3ee   (single accent, used for focus, active, primary)
-    ------------------------------------------ */
+    /* ---------- Editorial Light Gallery palette ----------
+       canvas     #faf7f2   surface  #ffffff   subtle  #f2ece2
+       hairline   #e5dccf   ink      #1c1917   muted   #78716c
+       accent     #c2410c   (burnt terracotta)
+    ------------------------------------------------------ */
     :root {
-        --graphite: #0f141b;
-        --panel: #161c26;
-        --raised: #1e2733;
-        --hairline: #2d394a;
-        --text: #edf2f7;
-        --muted: #94a3b8;
-        --safelight: #22d3ee;
-        --safelight-dim: rgba(34, 211, 238, 0.14);
+        --canvas: #faf7f2;
+        --surface: #ffffff;
+        --subtle: #f2ece2;
+        --hairline: #e5dccf;
+        --ink: #1c1917;
+        --muted: #78716c;
+        --accent: #c2410c;
+        --accent-soft: #ffedd5;
     }
 
     /* Global */
     .stApp {
-        background: var(--graphite);
-        color: var(--text);
-        font-family: 'Figtree', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--canvas);
+        color: var(--ink);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
     [data-testid="stHeader"] { background: transparent; }
-    .block-container { padding-top: 2.2rem !important; max-width: 1380px; }
+    .block-container { padding-top: 1.5rem !important; max-width: 1360px; }
 
     h1, h2, h3 {
-        font-family: 'Bricolage Grotesque', 'Figtree', sans-serif !important;
+        font-family: 'Fraunces', Georgia, serif !important;
         font-weight: 700 !important;
         letter-spacing: -0.02em;
-        color: var(--text);
+        color: var(--ink) !important;
     }
-    h4, h5, h6 { font-weight: 600 !important; color: var(--text); }
-    p, label, li { line-height: 1.6; }
-    [data-testid="stCaptionContainer"] { color: var(--muted); }
+    h4, h5, h6 { font-weight: 600 !important; color: var(--ink) !important; }
+    p, label, li, span { color: inherit; }
+    [data-testid="stCaptionContainer"] { color: var(--muted) !important; }
 
     hr, [data-testid="stDivider"] hr {
         border: none !important;
@@ -95,53 +96,88 @@ st.markdown("""
         background: var(--hairline) !important;
     }
 
+    /* Gallery Masthead */
+    .gallery-masthead {
+        background: var(--surface);
+        border: 1px solid var(--hairline);
+        border-top: 4px solid var(--accent);
+        border-radius: 14px;
+        padding: 1.35rem 1.8rem;
+        margin-bottom: 1.15rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        box-shadow: 0 6px 20px rgba(28, 25, 23, 0.05);
+    }
+    .gallery-masthead h1 {
+        margin: 0 !important;
+        font-size: 2rem !important;
+        color: var(--ink) !important;
+    }
+    .gallery-masthead p {
+        margin: 0.25rem 0 0 0;
+        color: var(--muted);
+        font-size: 0.94rem;
+    }
+    .gallery-badge {
+        background: var(--accent-soft);
+        color: var(--accent);
+        border: 1px solid #fdba74;
+        border-radius: 999px;
+        padding: 0.4rem 0.95rem;
+        font-size: 0.82rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
     /* Sidebar */
     [data-testid="stSidebar"] {
-        background: var(--panel);
+        background: var(--surface);
         border-right: 1px solid var(--hairline);
     }
-    [data-testid="stSidebar"] h2 { font-size: 1.48rem; }
+    [data-testid="stSidebar"] h2 { font-size: 1.45rem; }
 
-    /* Metric cards: elevated plates with cyan edge */
+    /* Metric cards */
     .metric-card {
-        background: linear-gradient(145deg, var(--raised) 0%, #19222e 100%);
+        background: var(--canvas);
         border: 1px solid var(--hairline);
-        border-left: 3px solid var(--safelight);
+        border-top: 3px solid var(--accent);
         border-radius: 10px;
-        padding: 13px 15px;
+        padding: 12px 14px;
         text-align: left;
         margin-bottom: 8px;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
     }
     .metric-value {
-        font-family: 'Bricolage Grotesque', sans-serif;
-        font-size: 1.55rem;
-        font-weight: 800;
+        font-family: 'Fraunces', serif;
+        font-size: 1.5rem;
+        font-weight: 700;
         line-height: 1.15;
-        color: var(--text);
+        color: var(--ink);
     }
     .metric-label {
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         color: var(--muted);
         margin-top: 3px;
-        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
     }
 
     /* Tag chips */
     .search-tag {
         display: inline-block;
-        background: rgba(34, 211, 238, 0.06);
-        color: var(--text);
+        background: var(--subtle);
+        color: var(--ink);
         border: 1px solid var(--hairline);
         border-radius: 999px;
         padding: 2px 10px;
-        font-size: 0.74rem;
+        font-size: 0.73rem;
         margin-right: 4px;
         margin-bottom: 4px;
         font-weight: 500;
-        transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
     }
-    .search-tag:hover { border-color: var(--safelight); color: var(--safelight); background: var(--safelight-dim); }
+    .search-tag:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
     /* Color swatch */
     .color-swatch {
@@ -150,36 +186,37 @@ st.markdown("""
         height: 18px;
         border-radius: 5px;
         margin-right: 6px;
-        border: 1px solid rgba(255, 255, 255, 0.25);
+        border: 1px solid rgba(28, 25, 23, 0.2);
         vertical-align: middle;
     }
 
-    /* Version history: contact-sheet frames */
+    /* Version history frames */
     .version-item {
-        background: var(--panel);
+        background: var(--surface);
         border: 1px solid var(--hairline);
-        border-radius: 8px;
+        border-radius: 10px;
         padding: 12px;
         margin-bottom: 10px;
-        transition: border-color 0.2s ease;
     }
-    .version-item:hover { border-color: #415168; }
     .active-badge {
         display: inline-block;
-        background: var(--safelight-dim);
-        color: var(--safelight);
-        border: 1px solid rgba(34, 211, 238, 0.45);
+        background: var(--accent-soft);
+        color: var(--accent);
+        border: 1px solid #fdba74;
         border-radius: 999px;
         padding: 2px 9px;
-        font-size: 0.72rem;
-        font-weight: 600;
+        font-size: 0.71rem;
+        font-weight: 700;
         margin-bottom: 4px;
     }
 
-    /* Tabs: underline style, active tab marked by cyan accent */
+    /* Tabs: Solid Pill Bar */
     [data-baseweb="tab-list"] {
-        gap: 6px;
-        border-bottom: 1px solid var(--hairline);
+        background: var(--surface);
+        border: 1px solid var(--hairline);
+        border-radius: 12px;
+        padding: 4px;
+        gap: 4px;
         margin-bottom: 1.25rem;
         overflow-x: auto;
     }
@@ -187,109 +224,105 @@ st.markdown("""
         background: transparent;
         color: var(--muted);
         font-weight: 600;
-        padding: 10px 16px;
+        padding: 9px 15px;
+        border-radius: 8px;
         height: auto;
-        transition: color 0.15s ease;
     }
-    button[data-baseweb="tab"]:hover { color: var(--text); }
-    button[data-baseweb="tab"][aria-selected="true"] { color: var(--safelight); }
-    [data-baseweb="tab-highlight"] { background-color: var(--safelight) !important; height: 2px !important; }
-    [data-baseweb="tab-border"] { display: none; }
+    button[data-baseweb="tab"]:hover { color: var(--ink); background: var(--subtle); }
+    button[data-baseweb="tab"][aria-selected="true"] {
+        background: var(--accent) !important;
+        color: #ffffff !important;
+    }
+    [data-baseweb="tab-highlight"],
+    [data-baseweb="tab-border"] { display: none !important; }
 
     /* Buttons */
     div.stButton > button,
     .stDownloadButton > button,
     [data-testid="stBaseButton-secondary"],
     [data-testid="stBaseButton-primary"] {
-        border-radius: 8px;
+        border-radius: 9px;
         font-weight: 600;
-        background: var(--raised);
-        color: var(--text);
+        background: var(--surface);
+        color: var(--ink);
         border: 1px solid var(--hairline);
-        transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
     }
     div.stButton > button:hover,
     .stDownloadButton > button:hover,
     [data-testid="stBaseButton-secondary"]:hover {
-        border-color: var(--safelight);
-        color: var(--safelight);
-        background: var(--raised);
+        border-color: var(--accent);
+        color: var(--accent);
+        background: var(--accent-soft);
     }
     div.stButton > button[kind="primary"],
     [data-testid="stBaseButton-primary"] {
-        background: var(--safelight);
-        border-color: var(--safelight);
-        color: #082f49;
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
     }
     div.stButton > button[kind="primary"]:hover,
     [data-testid="stBaseButton-primary"]:hover {
-        background: #67e8f9;
-        border-color: #67e8f9;
-        color: #082f49;
+        background: #9a3412;
+        border-color: #9a3412;
+        color: #ffffff;
     }
 
     /* Inputs */
     [data-baseweb="input"],
     [data-baseweb="textarea"],
     [data-baseweb="select"] > div {
-        background: var(--panel) !important;
+        background: var(--surface) !important;
         border: 1px solid var(--hairline) !important;
-        border-radius: 8px !important;
+        border-radius: 9px !important;
+        color: var(--ink) !important;
     }
     [data-baseweb="input"]:focus-within,
     [data-baseweb="textarea"]:focus-within,
     [data-baseweb="select"] > div:focus-within {
-        border-color: var(--safelight) !important;
-        box-shadow: 0 0 0 1px var(--safelight) !important;
+        border-color: var(--accent) !important;
+        box-shadow: 0 0 0 1px var(--accent) !important;
     }
 
     /* File uploader */
     [data-testid="stFileUploaderDropzone"] {
-        background: var(--panel);
-        border: 1.5px dashed var(--hairline);
-        border-radius: 10px;
-        transition: border-color 0.15s ease;
+        background: var(--surface);
+        border: 1.5px dashed #d6cbb8;
+        border-radius: 12px;
     }
-    [data-testid="stFileUploaderDropzone"]:hover { border-color: var(--safelight); }
+    [data-testid="stFileUploaderDropzone"]:hover { border-color: var(--accent); }
 
-    /* Images: prints with a thin keyline */
+    /* Images: gallery print mats */
     [data-testid="stImage"] img {
         border-radius: 8px;
         border: 1px solid var(--hairline);
+        box-shadow: 0 4px 14px rgba(28, 25, 23, 0.08);
     }
 
     /* Expanders, alerts, code */
     [data-testid="stExpander"] {
-        background: var(--panel);
+        background: var(--surface);
         border: 1px solid var(--hairline);
         border-radius: 10px;
     }
-    [data-testid="stAlert"] { border-radius: 8px; border: 1px solid var(--hairline); }
+    [data-testid="stAlert"] { border-radius: 9px; border: 1px solid var(--hairline); }
     code {
-        background: var(--raised) !important;
-        color: var(--safelight) !important;
+        background: var(--subtle) !important;
+        color: var(--accent) !important;
         border-radius: 4px;
         padding: 1px 6px !important;
         font-size: 0.85em !important;
     }
-    pre code { color: var(--text) !important; padding: 0 !important; }
-
-    /* Focus + selection */
-    :focus-visible { outline: 2px solid var(--safelight); outline-offset: 2px; }
-    ::selection { background: rgba(34, 211, 238, 0.3); color: #fff; }
+    pre code { color: var(--ink) !important; padding: 0 !important; }
 
     /* Scrollbars */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: var(--graphite); }
-    ::-webkit-scrollbar-thumb { background: #3a3f47; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #4d535d; }
+    ::-webkit-scrollbar-track { background: var(--canvas); }
+    ::-webkit-scrollbar-thumb { background: #d6cbb8; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #b8aa95; }
 
     @media (max-width: 768px) {
-        .block-container { padding-top: 1.4rem !important; }
+        .block-container { padding-top: 1.2rem !important; }
         button[data-baseweb="tab"] { padding: 8px 10px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after { transition: none !important; animation: none !important; }
     }
 </style>
 """, unsafe_allow_html=True)
@@ -396,13 +429,26 @@ with st.sidebar:
             st.rerun()
 
 
-# --- 6. Main Application Tabs ---
+# --- 6. Gallery Masthead & Main Application Tabs ---
+st.markdown(
+    """
+    <div class="gallery-masthead">
+        <div>
+            <h1>🖼️ AetherLens AI Studio</h1>
+            <p>Natural Language Visual Search &amp; Non-Destructive Generative Image Editor</p>
+        </div>
+        <div class="gallery-badge">Raghav Sharma • Roll No: 2410998569 • Sec 5B</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
 tab_search, tab_studio, tab_upload, tab_diagnostics, tab_architecture = st.tabs([
-    "🔍 Natural Language Search & Library",
-    "🎨 AI Image Studio & Version Tracker",
-    "📤 Ingest New Image",
-    "⚙️ Engine Diagnostics",
-    "📐 Architecture & Deployment"
+    "🔍 Search & Library",
+    "🎨 Image Studio & Versions",
+    "📤 Ingest Image",
+    "⚙️ Diagnostics",
+    "📐 Architecture"
 ])
 
 
@@ -989,4 +1035,4 @@ graph TD
         """)
 
     st.divider()
-    st.caption("✨ AetherLens AI Studio — Built with Streamlit, ChromaDB, FAISS, and Multimodal Generative AI.")    
+    st.caption("🖼️ AetherLens AI Studio — Built by **Raghav Sharma** (Roll No: 2410998569 | Sec 5B | CSE–AIFT) with Streamlit, ChromaDB, FAISS, and Multimodal Generative AI.")

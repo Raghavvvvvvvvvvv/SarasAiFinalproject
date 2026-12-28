@@ -1,8 +1,8 @@
 # FinSight AWS Robo-Advisor
 
 **Module 01 — Build AI with AWS**  
-**Author:** Pranay Oberoi (`pranay.oberoi01@sarasai.org`)  
-**Roll No:** `2410998563` | **Section:** `5B` | **Department:** CSE — Specialization in AI & Future Technologies (AIFT)  
+**Author:** Raghav Sharma (`raghav.sharma01@sarasai.org`)  
+**Roll No:** `2410998569` | **Section:** `5B` | **Department:** CSE — Specialization in AI & Future Technologies (AIFT)  
 **Program:** Saras AI Engineering Program (PBL External Evaluation)
 
 ---
